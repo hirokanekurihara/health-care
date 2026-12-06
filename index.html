@@ -38,7 +38,7 @@ label{font-size:12px;color:var(--sub);display:block;margin-bottom:3px;font-weigh
 input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;
   font-size:15px;background:#fbfcfd;font-family:inherit;color:var(--ink)}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
-textarea{resize:vertical;min-height:64px}
+textarea{resize:vertical;min-height:86px}
 .btn{display:inline-block;padding:11px 18px;border:none;border-radius:10px;font-size:14.5px;font-weight:700;
   cursor:pointer;background:var(--accent);color:#fff}
 .btn.sec{background:#e2e8f0;color:var(--ink)}
@@ -131,7 +131,7 @@ dialog::backdrop{background:rgba(15,23,42,.45)}
         <div><label>受診目的</label><input id="fPurpose" placeholder="例) 定期受診・採血"></div>
         <div><label>処方・処置</label><input id="fRx" placeholder="例) フェロデータイン 5mg"></div>
         <div><label>次回予約</label><input type="date" id="fNext"></div>
-        <div class="full"><label>メモ</label><textarea id="fMemo" placeholder="医師の指示、検査結果の一言など"></textarea></div>
+        <div class="full"><label>メモ</label><textarea id="fMemo" placeholder="例) →Amazonフォト/通院_2026-12/処方箋・検査結果&#10;例) 紙:未撮影→Amazonフォトへ要追加&#10;医師の指示、検査結果の一言など"></textarea></div>
       </div>
       <div style="margin-top:12px;text-align:right">
         <button class="btn" id="btnSave">記録を保存</button>
@@ -210,7 +210,17 @@ Accept: application/vnd.github+json</pre>
  "diastolic":76}</pre>
       <p class="note">※ 新規パスへのPUTは <code>sha</code> 不要。同名ファイルが既にある場合のみ「file exists」エラーになるため、その場合はファイル名に時刻を足してください(<code>2026-12-06T2300.json</code> など。アプリ側は同一日付の複数ファイルをマージします)。</p>
 
-      <h3>④ Health Auto Export(Premium)を使う場合</h3>
+      <h3>④ 紙資料の保管運用(処方箋・検査結果票など)</h3>
+      <p>紙資料は<b>Amazonフォト(プライム会員なら写真無制限)</b>で管理します。アプリ内に画像は保存されませんが、メモ欄に<b>→場所/フォルダ/種別</b>の書式で書いておくと検索で引っかかります。</p>
+      <p class="note">書式: <code>→ [保存場所]/[フォルダ名]/[資料の種類]</code> — フォルダは年月(<code>通院_2026-12</code>)で切る。</p>
+      <pre>→Amazonフォト/通院_2026-12/処方箋・検査結果
+→Amazonフォト/通院_2026-12/紹介状(腎臓内科→眼科)
+→Amazonフォト/通院_2026-12/領収書 3枚
+原本:自宅ファイルB-3(2026年12月分)
+紙:未撮影→Amazonフォトへ要追加</pre>
+      <p class="note">撮影は当日中に(帰り道 or 翌朝)。未撮影のまま残す場合は「紙:未撮影」で書いておけば、週末の一括撮影時に検索欄で拾えます。医療費控除の時期は「領収書」で検索。</p>
+
+      <h3>⑤ Health Auto Export(Premium)を使う場合</h3>
       <p>設定画面から「HAE連携モード」を有効にすると、HAEが送るJSONを取り込んで <code>data/health/</code> に日次ファイルへ変換して保存します。詳細は設定タブ参照。</p>
     </div>
   </section>
